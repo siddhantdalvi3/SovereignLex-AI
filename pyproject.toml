@@ -1,0 +1,41 @@
+[project]
+name = "sovereignlex-ai"
+version = "0.1.0"
+description = "Local sovereign RAG system for EU legal and compliance analysis."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "streamlit>=1.44.0",
+    "llama-index>=0.12.0",
+    "llama-index-llms-ollama>=0.5.0",
+    "llama-index-embeddings-ollama>=0.5.0",
+    "qdrant-client>=1.14.0",
+    "ollama>=0.5.1",
+    "pydantic-settings>=2.8.1",
+    "python-dotenv>=1.0.1",
+    "pypdf>=5.4.0",
+    "pdfplumber>=0.11.5",
+    "requests>=2.32.3",
+    "ragas>=0.2.14",
+    "llama-index-vector-stores-qdrant>=0.10.0",
+    "sentence-transformers>=5.4.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.5",
+    "ruff>=0.11.2",
+    "mypy>=1.15.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
