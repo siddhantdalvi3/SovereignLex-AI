@@ -1,0 +1,4 @@
+[server]
+# Disable module file watching to avoid noisy optional-transformers imports
+# (e.g., torchvision) being probed by Streamlit's watcher.
+fileWatcherType = "none"
