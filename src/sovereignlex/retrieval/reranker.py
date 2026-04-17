@@ -1,4 +1,4 @@
-"""Cross-encoder reranking for Phase 3 two-stage retrieval."""
+"""Cross-encoder reranking for staged retrieval."""
 
 from __future__ import annotations
 

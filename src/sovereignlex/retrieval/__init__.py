@@ -1,4 +1,4 @@
-"""Phase 3 retrieval package."""
+"""Retrieval package."""
 
 from sovereignlex.retrieval.answering import (
     GroundedAnswer,

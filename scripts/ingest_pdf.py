@@ -1,4 +1,4 @@
-"""CLI entrypoint for Phase 2 PDF ingestion."""
+"""CLI entrypoint for PDF ingestion."""
 
 from __future__ import annotations
 

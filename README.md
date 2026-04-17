@@ -3,21 +3,21 @@
 SovereignLex AI is a local Retrieval-Augmented Generation (RAG) project for EU legal and compliance analysis.
 The architecture is designed so that documents, vectors, and model inference stay inside a sovereign local environment.
 
-## Phase 1 Scope
+## Foundation Scope
 
 - Professional project scaffold for modular growth.
 - Local infrastructure with Qdrant via Docker Compose and Ollama via host runtime or optional container profile.
 - Python environment setup using uv (with requirements.txt compatibility).
 - Minimal typed Streamlit app to validate local service connectivity.
 
-## Phase 2 Scope
+## Ingestion Scope
 
 - PDF ingestion pipeline for text and table extraction.
 - Semantic chunking with LlamaIndex SemanticSplitterNodeParser.
 - Embedding generation via local Ollama embeddings model.
 - Metadata-rich upsert to local Qdrant (source and page_number).
 
-## Phase 3 Scope
+## Retrieval Scope
 
 - Staged retrieval with vector similarity search (Top-K).
 - Lexical BM25-style scoring over retrieved candidates.
@@ -108,7 +108,7 @@ OLLAMA_MODEL=mistral ./setup.sh --pull-model
 uv run python scripts/init_qdrant.py
 ```
 
-### 7) Ingest PDF files (Phase 2)
+### 7) Ingest PDF files (Ingestion)
 
 ```bash
 uv run python scripts/ingest_pdf.py --file data/raw/your_document.pdf
@@ -121,11 +121,11 @@ uv run python scripts/ingest_pdf.py --directory data/raw --recursive
 uv run streamlit run src/sovereignlex/main.py
 ```
 
-The app now includes a Phase 3 Retrieval Workbench section where you can run
+The app now includes a Retrieval Workbench section where you can run
 similarity retrieval (Top-K), lexical scoring, cross-encoder reranking, and an
 optional LLM judge stage while inspecting citation metadata before generation.
 
-### 9) Run retrieval debug (Phase 3)
+### 9) Run retrieval debug (Retrieval)
 
 ```bash
 uv run python scripts/retrieval_debug.py \
@@ -176,7 +176,7 @@ You can combine flags as needed.
 - No cloud vector DB or hosted LLM endpoint is configured by default.
 - Data directories are local and excluded from version control.
 
-## Phase 2 Metadata Contract
+## Ingestion Metadata Contract
 
 Each semantic chunk is indexed with metadata keys used for later citation support:
 
@@ -185,7 +185,7 @@ Each semantic chunk is indexed with metadata keys used for later citation suppor
 - page_number
 - chunking_strategy
 
-## Phase 3 Retrieval Outputs
+## Retrieval Outputs
 
 The retrieval debug script prints:
 

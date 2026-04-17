@@ -1,4 +1,4 @@
-"""Streamlit entrypoint for service checks and Phase 3 retrieval workbench."""
+"""Streamlit entrypoint for service checks and retrieval workbench."""
 
 from __future__ import annotations
 
@@ -287,7 +287,7 @@ def render_retrieval_workbench(
 ) -> None:
     """Render staged retrieval controls and citation debug output."""
 
-    st.markdown("### Retrieval Workbench (Phase 3)")
+    st.markdown("### Retrieval Workbench (Retrieval)")
     st.caption(
         "Run similarity retrieval, lexical scoring, cross-encoder reranking, "
         "and optional LLM judging before final generation integration.")
@@ -446,7 +446,7 @@ def main() -> None:
         layout="wide",
     )
     st.title("SovereignLex AI")
-    st.caption("Phase 3: Local service validation and staged retrieval")
+    st.caption("Local service validation and staged retrieval")
 
     qdrant_ok, qdrant_details = check_qdrant_health(settings)
     ollama_ok, ollama_details = check_ollama_health(settings)

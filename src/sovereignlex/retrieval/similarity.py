@@ -1,4 +1,4 @@
-"""Similarity retrieval from local Qdrant for Phase 3."""
+"""Similarity retrieval from local Qdrant."""
 
 from __future__ import annotations
 

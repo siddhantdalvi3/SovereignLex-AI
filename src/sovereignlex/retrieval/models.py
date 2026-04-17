@@ -1,4 +1,4 @@
-"""Data structures for Phase 3 retrieval outputs."""
+"""Data structures for retrieval outputs."""
 
 from __future__ import annotations
 

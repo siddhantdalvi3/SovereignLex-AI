@@ -1,4 +1,4 @@
-"""Tests for Phase 3 retrieval and reranking components."""
+"""Tests for retrieval and reranking components."""
 
 from __future__ import annotations
 
