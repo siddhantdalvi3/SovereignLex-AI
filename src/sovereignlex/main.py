@@ -406,24 +406,21 @@ def render_retrieval_workbench(
                            "Try a different query or source file.")
             elif selected_sources:
                 final_sources = {
-                    chunk.source for chunk in retrieval_result.final_chunks
+                    chunk.source
+                    for chunk in retrieval_result.final_chunks
                 }
-                missing_sources = sorted(
-                    source for source in selected_sources
-                    if source not in final_sources
-                )
+                missing_sources = sorted(source for source in selected_sources
+                                         if source not in final_sources)
                 if missing_sources:
                     active_final_top_k = (
-                        int(judge_top_k)
-                        if enable_llm_judge and retrieval_result.llm_judge_applied
-                        else int(rerank_top_k)
-                    )
+                        int(judge_top_k) if enable_llm_judge
+                        and retrieval_result.llm_judge_applied else
+                        int(rerank_top_k))
                     st.warning(
                         "Final Top-K selection does not include all selected "
                         f"sources (Top-K={active_final_top_k}). Missing: "
                         f"{', '.join(missing_sources)}. Increase Rerank Top-K "
-                        "or LLM Judge Top-K."
-                    )
+                        "or LLM Judge Top-K.")
         except Exception as exc:  # pragma: no cover
             st.error(f"Retrieval failed: {exc}")
             return

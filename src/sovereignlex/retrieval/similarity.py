@@ -36,7 +36,8 @@ def _extract_text_from_payload(payload: dict[str, Any]) -> str:
     return ""
 
 
-def _extract_metadata_from_node_content(payload: dict[str, Any]) -> dict[str, Any]:
+def _extract_metadata_from_node_content(
+        payload: dict[str, Any]) -> dict[str, Any]:
     """Extract metadata block from serialized node payload."""
 
     node_content = payload.get("_node_content")
@@ -66,20 +67,20 @@ def _parse_page_number(value: Any) -> int | None:
     return None
 
 
-def _normalize_source_filters(source_filters: Sequence[str] | None) -> list[str]:
+def _normalize_source_filters(
+        source_filters: Sequence[str] | None) -> list[str]:
     """Normalize source filter values by trimming and removing empty entries."""
 
     if source_filters is None:
         return []
 
-    return sorted({
-        source.strip() for source in source_filters if source.strip()
-    })
+    return sorted(
+        {source.strip()
+         for source in source_filters if source.strip()})
 
 
 def build_source_filter(
-    source_filters: Sequence[str] | None,
-) -> qdrant_models.Filter | None:
+    source_filters: Sequence[str] | None, ) -> qdrant_models.Filter | None:
     """Build a Qdrant filter that restricts retrieval to selected source files."""
 
     normalized_filters = _normalize_source_filters(source_filters)
@@ -88,19 +89,15 @@ def build_source_filter(
 
     if len(normalized_filters) == 1:
         match: qdrant_models.MatchAny | qdrant_models.MatchValue = (
-            qdrant_models.MatchValue(value=normalized_filters[0])
-        )
+            qdrant_models.MatchValue(value=normalized_filters[0]))
     else:
         match = qdrant_models.MatchAny(any=normalized_filters)
 
     return qdrant_models.Filter(
-        must=[
-            qdrant_models.FieldCondition(
-                key="source",
-                match=match,
-            )
-        ]
-    )
+        must=[qdrant_models.FieldCondition(
+            key="source",
+            match=match,
+        )])
 
 
 def parse_scored_point(point: Any) -> RetrievedChunk:
@@ -109,15 +106,18 @@ def parse_scored_point(point: Any) -> RetrievedChunk:
     payload = point.payload or {}
     node_metadata = _extract_metadata_from_node_content(payload)
 
-    source_value = payload.get("source", node_metadata.get("source", "unknown"))
+    source_value = payload.get("source",
+                               node_metadata.get("source", "unknown"))
     page_number_value = payload.get(
         "page_number",
         node_metadata.get("page_number"),
     )
-    source_path_value = payload.get("source_path", node_metadata.get("source_path"))
+    source_path_value = payload.get("source_path",
+                                    node_metadata.get("source_path"))
 
     source = source_value if isinstance(source_value, str) else "unknown"
-    source_path = source_path_value if isinstance(source_path_value, str) else None
+    source_path = source_path_value if isinstance(source_path_value,
+                                                  str) else None
 
     return RetrievedChunk(
         chunk_id=str(point.id),
