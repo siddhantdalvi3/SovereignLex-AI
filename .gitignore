@@ -34,3 +34,6 @@ data/uploads/*
 # Local service storage (if mounted to project in future)
 qdrant_storage/
 ollama_storage/
+
+# macOS
+.DS_Store
