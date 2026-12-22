@@ -1,207 +1,98 @@
 # SovereignLex AI
 
-SovereignLex AI is a local Retrieval-Augmented Generation (RAG) project for EU legal and compliance analysis.
-The architecture is designed so that documents, vectors, and model inference stay inside a sovereign local environment.
+Ask questions about EU and German data protection law and get answers that cite the page they came from. Documents, vectors and models stay on your machine: Qdrant runs in Docker and Ollama runs locally, with no hosted API.
 
-## Foundation Scope
+The sources used during development are the GDPR, the EU AI Act and the German Federal Data Protection Act (BDSG), each in German and English. PDFs are not included in the repo; put your own in `data/raw/`.
 
-- Professional project scaffold for modular growth.
-- Local infrastructure with Qdrant via Docker Compose and Ollama via host runtime or optional container profile.
-- Python environment setup using uv (with requirements.txt compatibility).
-- Minimal typed Streamlit app to validate local service connectivity.
+## How it works
 
-## Ingestion Scope
+**Ingestion**
 
-- PDF ingestion pipeline for text and table extraction.
-- Semantic chunking with LlamaIndex SemanticSplitterNodeParser.
-- Embedding generation via local Ollama embeddings model.
-- Metadata-rich upsert to local Qdrant (source and page_number).
+1. `pdfplumber` extracts the text and tables of each page.
+2. LlamaIndex's semantic splitter cuts the text where the meaning changes, using `mxbai-embed-large` embeddings from Ollama.
+3. Each chunk is stored in Qdrant with its file name and page number.
 
-## Retrieval Scope
+**Retrieval**
 
-- Staged retrieval with vector similarity search (Top-K).
-- Lexical BM25-style scoring over retrieved candidates.
-- Cross-encoder reranking for higher citation relevance.
-- Optional local LLM judge stage (Ollama) for final chunk selection.
-- Retrieval debug script for citation checks before UI integration.
+1. **Vector search** returns the 10 chunks closest to the question, optionally limited to chosen PDFs.
+2. **Lexical scoring** gives each candidate a BM25-style keyword score.
+3. **Cross-encoder reranking** (`ms-marco-MiniLM-L-6-v2`) reorders the candidates and keeps the best 3.
+4. **LLM judge** (optional): a local Ollama model picks the final chunks from the reranked and keyword-scored candidates. If its output can't be parsed, the reranked chunks are used.
+5. **Source balance**: when you filter by two or more PDFs, the final selection includes each of them where possible.
 
-## Folder Structure
+**Answering**
 
-```text
-SovereignLex_AI/
-├── data/
-│   ├── raw/              # Original source documents (PDFs, legal texts)
-│   ├── processed/        # Cleaned/chunked artifacts for indexing
-│   └── uploads/          # User-uploaded files from the UI
-├── src/
-│   └── sovereignlex/
-│       ├── __init__.py
-│       ├── config.py     # Typed runtime settings and local path setup
-│       ├── qdrant_setup.py
-│       ├── main.py       # Streamlit entrypoint for service checks
-│       ├── retrieval/
-│       │   ├── models.py
-│       │   ├── similarity.py
-│       │   ├── reranker.py
-│       │   └── pipeline.py
-│       └── ingestion/
-│           ├── models.py
-│           ├── pdf_loader.py
-│           ├── semantic_chunking.py
-│           └── pipeline.py
-├── tests/
-│   └── test_config.py
-├── notebooks/            # Optional exploratory experiments
-├── scripts/
-│   ├── init_qdrant.py    # Initializes the Qdrant collection
-│   ├── ingest_pdf.py     # Ingest one or many PDFs into Qdrant
-│   └── retrieval_debug.py # Print retrieved chunks + citation metadata
-├── docker-compose.yml    # Local Qdrant service + optional Ollama profile
-├── Dockerfile            # Container image for Streamlit app
-├── pyproject.toml        # uv-first project metadata and dependencies
-├── requirements.txt      # pip-compatible dependency snapshot
-├── setup.sh              # Fast local bootstrap script
-└── .env.example          # Environment variable template
-```
+An Ollama model writes the answer only from the final chunks. Every bullet has to cite a chunk, and the sources list each chunk's file and page. If the chunks don't contain the answer, it says so. Answers are written in German, whatever the language of the question.
 
-## Quick Start
+## Quick start
 
-### 1) Copy environment template
+Requires Docker, [Ollama](https://ollama.com) and [uv](https://docs.astral.sh/uv/).
 
 ```bash
 cp .env.example .env
-```
-
-### 2) Start local vector DB
-
-```bash
 docker compose up -d qdrant
-```
-
-If you prefer containerized Ollama instead of your host installation:
-
-```bash
-docker compose --profile ollama up -d ollama
-```
-
-### 3) Install dependencies with uv
-
-```bash
 uv sync --dev
-```
+./setup.sh --pull-model --pull-embed-model   # mistral and mxbai-embed-large
 
-### 4) Pull default local model (optional but recommended)
-
-```bash
-OLLAMA_MODEL=mistral ./setup.sh --pull-model
-```
-
-### 5) Pull local embedding model for semantic chunking
-
-```bash
-./setup.sh --pull-embed-model
-```
-
-### 6) Initialize the Qdrant collection
-
-```bash
 uv run python scripts/init_qdrant.py
-```
-
-### 7) Ingest PDF files (Ingestion)
-
-```bash
-uv run python scripts/ingest_pdf.py --file data/raw/your_document.pdf
 uv run python scripts/ingest_pdf.py --directory data/raw --recursive
+uv run streamlit run streamlit_app.py
 ```
 
-### 8) Launch Streamlit app
+To run Ollama in Docker instead of on the host: `docker compose --profile ollama up -d ollama`.
 
-```bash
-uv run streamlit run src/sovereignlex/main.py
-```
+## Checking retrieval from the command line
 
-The app now includes a Retrieval Workbench section where you can run
-similarity retrieval (Top-K), lexical scoring, cross-encoder reranking, and an
-optional LLM judge stage while inspecting citation metadata before generation.
-
-### 9) Run retrieval debug (Retrieval)
+`scripts/retrieval_debug.py` prints every stage with its scores, source file and page:
 
 ```bash
 uv run python scripts/retrieval_debug.py \
-	--query "What are obligations for high-risk AI systems?" \
-	--similarity-top-k 10 \
-	--lexical-top-k 5 \
-	--rerank-top-k 3
+  --query "Welche Aufgaben nennt Art. 57 DSGVO?" \
+  --source CELEX_32016R0679_DE_TXT.pdf \
+  --rerank-top-k 4 \
+  --enable-llm-judge --judge-top-k 3
 ```
 
-To enable local Stage 3 LLM judging:
+## Configuration
+
+Settings are read from `.env` (see `.env.example`). The main ones:
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `OLLAMA_MODEL` | `mistral` | Model that writes the answers |
+| `OLLAMA_EMBED_MODEL` | `mxbai-embed-large` | Embeddings for chunking and search |
+| `RETRIEVAL_SIMILARITY_TOP_K` | `10` | Candidates from vector search |
+| `RETRIEVAL_RERANK_TOP_K` | `3` | Chunks kept after reranking |
+| `RETRIEVAL_ENABLE_LLM_JUDGE` | `false` | Turn on the LLM judge |
+| `RETRIEVAL_ENFORCE_SOURCE_BALANCE` | `true` | Balance chunks across filtered PDFs |
+
+## Project layout
+
+```text
+src/sovereignlex/
+├── config.py               # Settings from .env
+├── qdrant_setup.py         # Collection creation
+├── main.py                 # Streamlit app
+├── ingestion/
+│   ├── pdf_loader.py       # Text and table extraction per page
+│   ├── semantic_chunking.py
+│   └── pipeline.py         # Chunk, embed and upsert to Qdrant
+└── retrieval/
+    ├── similarity.py       # Vector search
+    ├── lexical.py          # Keyword scoring
+    ├── reranker.py         # Cross-encoder
+    ├── judge.py            # Optional LLM judge
+    ├── pipeline.py         # Runs the stages
+    └── answering.py        # Grounded answer with citations
+scripts/                    # init_qdrant, ingest_pdf, retrieval_debug
+tests/                      # Unit tests (no services needed)
+```
+
+## Development
 
 ```bash
-uv run python scripts/retrieval_debug.py \
-	--query "Welche Aufgaben nennt Art. 57 DSGVO?" \
-	--source CELEX_32016R0679_DE_TXT.pdf \
-	--similarity-top-k 12 \
-	--lexical-top-k 6 \
-	--rerank-top-k 4 \
-	--enable-llm-judge \
-	--judge-top-k 3
+uv run pytest
+uv run ruff check .
 ```
 
-To restrict retrieval to one source PDF (recommended for citation checks):
-
-```bash
-uv run python scripts/retrieval_debug.py \
-	--query "What tasks are listed in Regulation (EU)?" \
-	--source englisch_bdsg.pdf \
-	--similarity-top-k 10 \
-	--rerank-top-k 3
-```
-
-## One-Command Bootstrap Options
-
-```bash
-./setup.sh --start-services
-./setup.sh --start-services --with-ollama-container
-./setup.sh --pull-model
-./setup.sh --pull-embed-model
-```
-
-You can combine flags as needed.
-
-## Sovereignty Notes
-
-- Qdrant runs locally in Docker.
-- Ollama runs locally on the host by default (or in Docker if profile-enabled).
-- No cloud vector DB or hosted LLM endpoint is configured by default.
-- Data directories are local and excluded from version control.
-
-## Ingestion Metadata Contract
-
-Each semantic chunk is indexed with metadata keys used for later citation support:
-
-- source
-- source_path
-- page_number
-- chunking_strategy
-
-## Retrieval Outputs
-
-The retrieval debug script prints:
-
-- Stage 1 similarity candidates with source and page_number
-- Stage 1b lexical selection with lexical scores
-- Stage 2 reranked selection with cross-encoder scores
-- Stage 3 LLM judge selection when enabled
-- Final selection used for answer generation
-
-The Streamlit Retrieval Workbench also supports optional source filters so you
-can force retrieval from selected PDFs (for example, `englisch_bdsg.pdf`).
-
-## Delivery Cadence Plan
-
-For a transparent recurring micro-update workflow and March retrospective
-summary, see:
-
-- docs/transparent-delivery-plan-2026.md
-- docs/weekly-update-template.md
+The tests mock Qdrant and Ollama, so they run without either service.
