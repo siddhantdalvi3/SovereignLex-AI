@@ -16,13 +16,53 @@ The sources used during development are the GDPR, the EU AI Act and the German F
 
 1. **Vector search** returns the 10 chunks closest to the question, optionally limited to chosen PDFs.
 2. **Lexical scoring** gives each candidate a BM25-style keyword score.
-3. **Cross-encoder reranking** (`ms-marco-MiniLM-L-6-v2`) reorders the candidates and keeps the best 3.
+3. **Cross-encoder reranking** (`BAAI/bge-reranker-v2-m3`, multilingual) reorders the candidates and keeps the best 3.
 4. **LLM judge** (optional): a local Ollama model picks the final chunks from the reranked and keyword-scored candidates. If its output can't be parsed, the reranked chunks are used.
 5. **Source balance**: when you filter by two or more PDFs, the final selection includes each of them where possible.
 
 **Answering**
 
-An Ollama model writes the answer only from the final chunks. Every bullet has to cite a chunk, and the sources list each chunk's file and page. If the chunks don't contain the answer, it says so. Answers are written in German, whatever the language of the question.
+An Ollama model writes the answer only from the final chunks. The chunks are numbered, every bullet has to cite one, and the code appends the list of sources with file and page. If the chunks don't contain the answer, it says so. Answers are written in German, whatever the language of the question.
+
+## Example
+
+Question: *Within how many hours must a controller notify a personal data breach to the supervisory authority?*
+
+Answer from `mistral` (7B) with the LLM judge on, unedited:
+
+```markdown
+### Antwort
+- Der Controller muss der Überwachungsbehörde innerhalb von 72 Stunden nachdem er sich über den Datenschutzverletzung bewusst geworden ist, über die Datenschutzverletzung informieren. [1]
+- Wenn eine Datenschutzverletzung einen erheblichen Risiko für die rechtlich geschützten Interessen von natürlichen Personen darstellt, muss der Controller der betroffenen Person über die Datenschutzverletzung ohne Verzögerung informieren. [2]
+- Wenn es nicht möglich ist, die Information gleichzeitig zu geben, kann sie in Phasen ohne unzureichende Verzögerung bereitgestellt werden. [1]
+- Der Controller muss jede Datenschutzverletzung dokumentieren, wobei die Dokumentation die Fakten zur Datenschutzverletzung, ihre Auswirkungen und die ergriffenen Maßnahmen umfasst, die die Überwachungsbehörde auf die Einhaltung dieses Artikels überprüfen können. [1]
+- Wenn die Datenschutzverletzung einem hohen Risiko für die Rechte und Freiheiten von natürlichen Personen entspricht, muss der Controller der betroffenen Person über die Datenschutzverletzung ohne Verzögerung informieren. [3]
+
+### Quellen
+- [1] CELEX_32016R0679_EN_TXT.pdf, Seite 17
+- [2] englisch_bdsg.pdf, Seite 35
+- [3] CELEX_32016R0679_EN_TXT.pdf, Seite 52
+```
+
+Page 17 is GDPR recital 85 and page 52 is Article 33. A 7B model's German is stiff, but each statement can be checked against the cited page.
+
+## Retrieval evaluation
+
+`eval/questions.json` holds 20 questions: 8 on the GDPR, 7 on the AI Act and 3 on the BDSG in English, plus 2 in German. Each one lists the pages of the article or section that answers it. A question counts as answered when one of the top 3 chunks comes from one of those pages; for the GDPR and the AI Act the German and English PDFs share page numbers, so both count.
+
+| Setup | Vector search | After reranking | After LLM judge |
+|---|---:|---:|---:|
+| `ms-marco-MiniLM-L-6-v2` reranker (English) | 17/20 | 14/20 | 14/20 |
+| `bge-reranker-v2-m3` reranker (multilingual) | 17/20 | 17/20 | **18/20** |
+
+The English reranker often prefers recitals, the explanatory preamble, over the article itself, and cannot read German questions. The multilingual one keeps vector search's hits and fixes one German question, and the judge adds one more. Two questions fail in every setup: AI Act Article 99 on fines, and a German question on the tasks of the supervisory authority that doesn't name the GDPR. Twenty questions are a small sample, so treat one question as a 5-point swing.
+
+Run it yourself after ingesting the PDFs (results are written to `eval/`):
+
+```bash
+uv run python scripts/evaluate_retrieval.py --enable-llm-judge
+uv run python scripts/evaluate_retrieval.py --reranker cross-encoder/ms-marco-MiniLM-L-6-v2
+```
 
 ## Quick start
 
@@ -84,7 +124,8 @@ src/sovereignlex/
     ├── judge.py            # Optional LLM judge
     ├── pipeline.py         # Runs the stages
     └── answering.py        # Grounded answer with citations
-scripts/                    # init_qdrant, ingest_pdf, retrieval_debug
+scripts/                    # init_qdrant, ingest_pdf, retrieval_debug, evaluate_retrieval
+eval/                       # Evaluation questions and results
 tests/                      # Unit tests (no services needed)
 ```
 
