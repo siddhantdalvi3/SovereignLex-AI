@@ -57,43 +57,31 @@ class OllamaGroundedAnswerGenerator:
             return normalized
         return normalized[:self._max_chunk_chars].rstrip() + "..."
 
-    def _is_dsgvo_bdsg_comparison(
-        self,
-        query: str,
-        chunks: list[RetrievedChunk],
-    ) -> bool:
-        """Return True when question/chunks indicate DSGVO and BDSG comparison."""
+    def _is_dsgvo_bdsg_comparison(self, query: str) -> bool:
+        """Return True when the question asks about both the GDPR and the BDSG."""
 
         query_lower = query.lower()
-        mentions_query = "2016/679" in query and "bdsg" in query_lower
-
-        source_names = " ".join(chunk.source.lower() for chunk in chunks)
-        mentions_sources = "bdsg" in source_names and "celex_32016r0679" in source_names
-
-        return mentions_query or mentions_sources
+        mentions_gdpr = any(term in query_lower
+                            for term in ("2016/679", "dsgvo", "gdpr"))
+        return mentions_gdpr and "bdsg" in query_lower
 
     def _build_prompt(self, query: str, chunks: list[RetrievedChunk]) -> str:
         """Build strict grounded-answer instructions for local generation."""
 
         evidence = [{
-            "chunk_id": chunk.chunk_id,
+            "id": index,
             "source": chunk.source,
             "page_number": chunk.page_number,
             "text": self._shorten_text(chunk.text),
-        } for chunk in chunks]
+        } for index, chunk in enumerate(chunks, start=1)]
 
-        if self._is_dsgvo_bdsg_comparison(query=query, chunks=chunks):
+        if self._is_dsgvo_bdsg_comparison(query=query):
             answer_format = ("### Aufgaben nach Verordnung (EU) 2016/679\n"
-                             "- ... [chunk_id]\n"
+                             "- <Aussage> [1]\n"
                              "### Ergaenzungen durch BDSG\n"
-                             "- ... [chunk_id]\n"
-                             "### Quellen\n"
-                             "- [chunk_id] source (page X)")
+                             "- <Aussage> [2]")
         else:
-            answer_format = ("### Antwort\n"
-                             "- ... [chunk_id]\n"
-                             "### Quellen\n"
-                             "- [chunk_id] source (page X)")
+            answer_format = "### Antwort\n- <Aussage> [1]"
 
         return (
             "Du bist ein juristischer Assistent fuer ein lokales RAG-System. "
@@ -101,13 +89,26 @@ class OllamaGroundedAnswerGenerator:
             "Wenn eine Information in den Belegstellen fehlt, schreibe: "
             "Nicht in den bereitgestellten Quellen enthalten.\n\n"
             "Regeln:\n"
-            "1) Jede inhaltliche Bullet muss mindestens einen chunk_id-Beleg tragen.\n"
+            "1) Jede Bullet enthaelt eine inhaltliche Aussage und endet mit der "
+            "Nummer ihrer Belegstelle in eckigen Klammern, z. B. [1].\n"
             "2) Keine Aussagen ausserhalb der Belegstellen.\n"
             "3) Antwort auf Deutsch.\n"
-            "4) Gib nur Markdown aus, ohne zusaetzliche Erklaerung.\n\n"
+            "4) Gib nur die Bullets im Format aus, ohne Quellenliste und ohne "
+            "zusaetzliche Erklaerung.\n\n"
             f"Format:\n{answer_format}\n\n"
             f"Frage: {json.dumps(query, ensure_ascii=True)}\n"
             f"Belegstellen: {json.dumps(evidence, ensure_ascii=True)}")
+
+    @staticmethod
+    def _format_sources(chunks: list[RetrievedChunk]) -> str:
+        """List each evidence number with its file and page."""
+
+        lines = ["### Quellen"]
+        for index, chunk in enumerate(chunks, start=1):
+            page = (f", Seite {chunk.page_number}"
+                    if chunk.page_number is not None else "")
+            lines.append(f"- [{index}] {chunk.source}{page}")
+        return "\n".join(lines)
 
     def generate(self, query: str,
                  chunks: list[RetrievedChunk]) -> GroundedAnswer:
@@ -137,8 +138,9 @@ class OllamaGroundedAnswerGenerator:
         if not isinstance(raw_answer, str) or not raw_answer.strip():
             raise RuntimeError("Ollama returned an empty grounded answer")
 
+        body = raw_answer.split("### Quellen")[0].strip()
         return GroundedAnswer(
-            text=raw_answer.strip(),
+            text=f"{body}\n\n{self._format_sources(chunks)}",
             model_name=self._model_name,
             used_chunk_ids=[chunk.chunk_id for chunk in chunks],
         )
