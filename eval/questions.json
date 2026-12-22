@@ -1,0 +1,235 @@
+[
+  {
+    "question": "What conditions apply when processing is based on consent?",
+    "reference": "GDPR Art. 7",
+    "pages": [
+      37
+    ],
+    "sources": [
+      "CELEX_32016R0679_EN_TXT.pdf",
+      "CELEX_32016R0679_DE_TXT.pdf"
+    ]
+  },
+  {
+    "question": "On what legal grounds is processing of personal data lawful?",
+    "reference": "GDPR Art. 6",
+    "pages": [
+      36,
+      37
+    ],
+    "sources": [
+      "CELEX_32016R0679_EN_TXT.pdf",
+      "CELEX_32016R0679_DE_TXT.pdf"
+    ]
+  },
+  {
+    "question": "When does a data subject have the right to have personal data erased?",
+    "reference": "GDPR Art. 17",
+    "pages": [
+      43,
+      44
+    ],
+    "sources": [
+      "CELEX_32016R0679_EN_TXT.pdf",
+      "CELEX_32016R0679_DE_TXT.pdf"
+    ]
+  },
+  {
+    "question": "What does the right to data portability allow a data subject to do?",
+    "reference": "GDPR Art. 20",
+    "pages": [
+      45
+    ],
+    "sources": [
+      "CELEX_32016R0679_EN_TXT.pdf",
+      "CELEX_32016R0679_DE_TXT.pdf"
+    ]
+  },
+  {
+    "question": "Within how many hours must a controller notify a personal data breach to the supervisory authority?",
+    "reference": "GDPR Art. 33",
+    "pages": [
+      52
+    ],
+    "sources": [
+      "CELEX_32016R0679_EN_TXT.pdf",
+      "CELEX_32016R0679_DE_TXT.pdf"
+    ]
+  },
+  {
+    "question": "When is a data protection impact assessment required?",
+    "reference": "GDPR Art. 35",
+    "pages": [
+      53,
+      54
+    ],
+    "sources": [
+      "CELEX_32016R0679_EN_TXT.pdf",
+      "CELEX_32016R0679_DE_TXT.pdf"
+    ]
+  },
+  {
+    "question": "What are the tasks of the data protection officer?",
+    "reference": "GDPR Art. 39",
+    "pages": [
+      56
+    ],
+    "sources": [
+      "CELEX_32016R0679_EN_TXT.pdf",
+      "CELEX_32016R0679_DE_TXT.pdf"
+    ]
+  },
+  {
+    "question": "What is the maximum administrative fine for infringements of the basic principles for processing?",
+    "reference": "GDPR Art. 83",
+    "pages": [
+      82,
+      83
+    ],
+    "sources": [
+      "CELEX_32016R0679_EN_TXT.pdf",
+      "CELEX_32016R0679_DE_TXT.pdf"
+    ]
+  },
+  {
+    "question": "Which AI practices are prohibited?",
+    "reference": "AI Act Art. 5",
+    "pages": [
+      51,
+      52,
+      53
+    ],
+    "sources": [
+      "OJ_L_202401689_EN_TXT.pdf",
+      "OJ_L_202401689_DE_TXT.pdf"
+    ]
+  },
+  {
+    "question": "When is an AI system classified as high-risk?",
+    "reference": "AI Act Art. 6",
+    "pages": [
+      53,
+      54
+    ],
+    "sources": [
+      "OJ_L_202401689_EN_TXT.pdf",
+      "OJ_L_202401689_DE_TXT.pdf"
+    ]
+  },
+  {
+    "question": "What human oversight must high-risk AI systems allow?",
+    "reference": "AI Act Art. 14",
+    "pages": [
+      60,
+      61
+    ],
+    "sources": [
+      "OJ_L_202401689_EN_TXT.pdf",
+      "OJ_L_202401689_DE_TXT.pdf"
+    ]
+  },
+  {
+    "question": "What obligations do providers of high-risk AI systems have?",
+    "reference": "AI Act Art. 16",
+    "pages": [
+      62
+    ],
+    "sources": [
+      "OJ_L_202401689_EN_TXT.pdf",
+      "OJ_L_202401689_DE_TXT.pdf"
+    ]
+  },
+  {
+    "question": "What transparency obligations apply to AI systems that interact with people or generate deep fakes?",
+    "reference": "AI Act Art. 50",
+    "pages": [
+      82,
+      83
+    ],
+    "sources": [
+      "OJ_L_202401689_EN_TXT.pdf",
+      "OJ_L_202401689_DE_TXT.pdf"
+    ]
+  },
+  {
+    "question": "What must providers of general-purpose AI models do?",
+    "reference": "AI Act Art. 53",
+    "pages": [
+      84,
+      85
+    ],
+    "sources": [
+      "OJ_L_202401689_EN_TXT.pdf",
+      "OJ_L_202401689_DE_TXT.pdf"
+    ]
+  },
+  {
+    "question": "What fines apply for non-compliance with the prohibited AI practices?",
+    "reference": "AI Act Art. 99",
+    "pages": [
+      115,
+      116
+    ],
+    "sources": [
+      "OJ_L_202401689_EN_TXT.pdf",
+      "OJ_L_202401689_DE_TXT.pdf"
+    ]
+  },
+  {
+    "question": "Under what conditions may publicly accessible areas be monitored with video surveillance?",
+    "reference": "BDSG Section 4",
+    "pages": [
+      3
+    ],
+    "sources": [
+      "englisch_bdsg.pdf"
+    ]
+  },
+  {
+    "question": "When may personal data of employees be processed for employment purposes?",
+    "reference": "BDSG Section 26",
+    "pages": [
+      15,
+      16
+    ],
+    "sources": [
+      "englisch_bdsg.pdf"
+    ]
+  },
+  {
+    "question": "When must private bodies designate a data protection officer?",
+    "reference": "BDSG Section 38",
+    "pages": [
+      21,
+      22
+    ],
+    "sources": [
+      "englisch_bdsg.pdf"
+    ]
+  },
+  {
+    "question": "Welche Aufgaben hat die Aufsichtsbehörde?",
+    "reference": "DSGVO Art. 57",
+    "pages": [
+      68,
+      69
+    ],
+    "sources": [
+      "CELEX_32016R0679_DE_TXT.pdf",
+      "CELEX_32016R0679_EN_TXT.pdf"
+    ]
+  },
+  {
+    "question": "Welche Pflichten haben Betreiber von Hochrisiko-KI-Systemen?",
+    "reference": "KI-VO Art. 26",
+    "pages": [
+      67,
+      68,
+      69
+    ],
+    "sources": [
+      "OJ_L_202401689_DE_TXT.pdf",
+      "OJ_L_202401689_EN_TXT.pdf"
+    ]
+  }
+]

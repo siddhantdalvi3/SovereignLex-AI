@@ -1,0 +1,691 @@
+{
+  "top_k": 3,
+  "reranker": "BAAI/bge-reranker-v2-m3",
+  "llm_judge": false,
+  "summary": {
+    "vector": 0.85,
+    "reranked": 0.85
+  },
+  "questions": [
+    {
+      "reference": "GDPR Art. 7",
+      "question": "What conditions apply when processing is based on consent?",
+      "vector": true,
+      "vector_pages": [
+        [
+          "CELEX_32016R0679_EN_TXT.pdf",
+          37
+        ],
+        [
+          "englisch_bdsg.pdf",
+          28
+        ],
+        [
+          "CELEX_32016R0679_EN_TXT.pdf",
+          36
+        ]
+      ],
+      "reranked": true,
+      "reranked_pages": [
+        [
+          "CELEX_32016R0679_EN_TXT.pdf",
+          37
+        ],
+        [
+          "CELEX_32016R0679_EN_TXT.pdf",
+          10
+        ],
+        [
+          "englisch_bdsg.pdf",
+          27
+        ]
+      ]
+    },
+    {
+      "reference": "GDPR Art. 6",
+      "question": "On what legal grounds is processing of personal data lawful?",
+      "vector": true,
+      "vector_pages": [
+        [
+          "CELEX_32016R0679_EN_TXT.pdf",
+          9
+        ],
+        [
+          "CELEX_32016R0679_EN_TXT.pdf",
+          36
+        ],
+        [
+          "CELEX_32016R0679_EN_TXT.pdf",
+          9
+        ]
+      ],
+      "reranked": true,
+      "reranked_pages": [
+        [
+          "CELEX_32016R0679_EN_TXT.pdf",
+          36
+        ],
+        [
+          "CELEX_32016R0679_EN_TXT.pdf",
+          9
+        ],
+        [
+          "CELEX_32016R0679_EN_TXT.pdf",
+          9
+        ]
+      ]
+    },
+    {
+      "reference": "GDPR Art. 17",
+      "question": "When does a data subject have the right to have personal data erased?",
+      "vector": true,
+      "vector_pages": [
+        [
+          "CELEX_32016R0679_EN_TXT.pdf",
+          13
+        ],
+        [
+          "englisch_bdsg.pdf",
+          30
+        ],
+        [
+          "CELEX_32016R0679_EN_TXT.pdf",
+          44
+        ]
+      ],
+      "reranked": false,
+      "reranked_pages": [
+        [
+          "CELEX_32016R0679_EN_TXT.pdf",
+          12
+        ],
+        [
+          "englisch_bdsg.pdf",
+          30
+        ],
+        [
+          "englisch_bdsg.pdf",
+          21
+        ]
+      ]
+    },
+    {
+      "reference": "GDPR Art. 20",
+      "question": "What does the right to data portability allow a data subject to do?",
+      "vector": true,
+      "vector_pages": [
+        [
+          "CELEX_32016R0679_EN_TXT.pdf",
+          45
+        ],
+        [
+          "CELEX_32016R0679_EN_TXT.pdf",
+          43
+        ],
+        [
+          "CELEX_32016R0679_EN_TXT.pdf",
+          45
+        ]
+      ],
+      "reranked": true,
+      "reranked_pages": [
+        [
+          "CELEX_32016R0679_EN_TXT.pdf",
+          45
+        ],
+        [
+          "CELEX_32016R0679_EN_TXT.pdf",
+          81
+        ],
+        [
+          "CELEX_32016R0679_EN_TXT.pdf",
+          43
+        ]
+      ]
+    },
+    {
+      "reference": "GDPR Art. 33",
+      "question": "Within how many hours must a controller notify a personal data breach to the supervisory authority?",
+      "vector": true,
+      "vector_pages": [
+        [
+          "CELEX_32016R0679_EN_TXT.pdf",
+          17
+        ],
+        [
+          "CELEX_32016R0679_EN_TXT.pdf",
+          52
+        ],
+        [
+          "englisch_bdsg.pdf",
+          35
+        ]
+      ],
+      "reranked": true,
+      "reranked_pages": [
+        [
+          "CELEX_32016R0679_EN_TXT.pdf",
+          17
+        ],
+        [
+          "englisch_bdsg.pdf",
+          35
+        ],
+        [
+          "CELEX_32016R0679_EN_TXT.pdf",
+          52
+        ]
+      ]
+    },
+    {
+      "reference": "GDPR Art. 35",
+      "question": "When is a data protection impact assessment required?",
+      "vector": true,
+      "vector_pages": [
+        [
+          "CELEX_32016R0679_EN_TXT.pdf",
+          18
+        ],
+        [
+          "englisch_bdsg.pdf",
+          35
+        ],
+        [
+          "CELEX_32016R0679_EN_TXT.pdf",
+          54
+        ]
+      ],
+      "reranked": true,
+      "reranked_pages": [
+        [
+          "CELEX_32016R0679_EN_TXT.pdf",
+          18
+        ],
+        [
+          "CELEX_32016R0679_EN_TXT.pdf",
+          54
+        ],
+        [
+          "CELEX_32016R0679_EN_TXT.pdf",
+          16
+        ]
+      ]
+    },
+    {
+      "reference": "GDPR Art. 39",
+      "question": "What are the tasks of the data protection officer?",
+      "vector": true,
+      "vector_pages": [
+        [
+          "CELEX_32016R0679_EN_TXT.pdf",
+          56
+        ],
+        [
+          "englisch_bdsg.pdf",
+          5
+        ],
+        [
+          "englisch_bdsg.pdf",
+          4
+        ]
+      ],
+      "reranked": true,
+      "reranked_pages": [
+        [
+          "englisch_bdsg.pdf",
+          4
+        ],
+        [
+          "CELEX_32016R0679_EN_TXT.pdf",
+          56
+        ],
+        [
+          "CELEX_32016R0679_EN_TXT.pdf",
+          55
+        ]
+      ]
+    },
+    {
+      "reference": "GDPR Art. 83",
+      "question": "What is the maximum administrative fine for infringements of the basic principles for processing?",
+      "vector": true,
+      "vector_pages": [
+        [
+          "CELEX_32016R0679_EN_TXT.pdf",
+          82
+        ],
+        [
+          "englisch_bdsg.pdf",
+          24
+        ],
+        [
+          "CELEX_32016R0679_EN_TXT.pdf",
+          28
+        ]
+      ],
+      "reranked": true,
+      "reranked_pages": [
+        [
+          "CELEX_32016R0679_EN_TXT.pdf",
+          83
+        ],
+        [
+          "CELEX_32016R0679_EN_TXT.pdf",
+          82
+        ],
+        [
+          "englisch_bdsg.pdf",
+          24
+        ]
+      ]
+    },
+    {
+      "reference": "AI Act Art. 5",
+      "question": "Which AI practices are prohibited?",
+      "vector": true,
+      "vector_pages": [
+        [
+          "OJ_L_202401689_EN_TXT.pdf",
+          51
+        ],
+        [
+          "OJ_L_202401689_EN_TXT.pdf",
+          51
+        ],
+        [
+          "OJ_L_202401689_EN_TXT.pdf",
+          9
+        ]
+      ],
+      "reranked": true,
+      "reranked_pages": [
+        [
+          "OJ_L_202401689_EN_TXT.pdf",
+          51
+        ],
+        [
+          "OJ_L_202401689_EN_TXT.pdf",
+          9
+        ],
+        [
+          "OJ_L_202401689_EN_TXT.pdf",
+          51
+        ]
+      ]
+    },
+    {
+      "reference": "AI Act Art. 6",
+      "question": "When is an AI system classified as high-risk?",
+      "vector": true,
+      "vector_pages": [
+        [
+          "OJ_L_202401689_EN_TXT.pdf",
+          53
+        ],
+        [
+          "OJ_L_202401689_EN_TXT.pdf",
+          61
+        ],
+        [
+          "OJ_L_202401689_EN_TXT.pdf",
+          21
+        ]
+      ],
+      "reranked": true,
+      "reranked_pages": [
+        [
+          "OJ_L_202401689_EN_TXT.pdf",
+          53
+        ],
+        [
+          "OJ_L_202401689_EN_TXT.pdf",
+          54
+        ],
+        [
+          "OJ_L_202401689_EN_TXT.pdf",
+          17
+        ]
+      ]
+    },
+    {
+      "reference": "AI Act Art. 14",
+      "question": "What human oversight must high-risk AI systems allow?",
+      "vector": true,
+      "vector_pages": [
+        [
+          "OJ_L_202401689_EN_TXT.pdf",
+          60
+        ],
+        [
+          "OJ_L_202401689_EN_TXT.pdf",
+          21
+        ],
+        [
+          "OJ_L_202401689_EN_TXT.pdf",
+          61
+        ]
+      ],
+      "reranked": true,
+      "reranked_pages": [
+        [
+          "OJ_L_202401689_EN_TXT.pdf",
+          60
+        ],
+        [
+          "OJ_L_202401689_EN_TXT.pdf",
+          21
+        ],
+        [
+          "OJ_L_202401689_EN_TXT.pdf",
+          68
+        ]
+      ]
+    },
+    {
+      "reference": "AI Act Art. 16",
+      "question": "What obligations do providers of high-risk AI systems have?",
+      "vector": true,
+      "vector_pages": [
+        [
+          "OJ_L_202401689_EN_TXT.pdf",
+          62
+        ],
+        [
+          "OJ_L_202401689_EN_TXT.pdf",
+          67
+        ],
+        [
+          "OJ_L_202401689_EN_TXT.pdf",
+          36
+        ]
+      ],
+      "reranked": true,
+      "reranked_pages": [
+        [
+          "OJ_L_202401689_EN_TXT.pdf",
+          62
+        ],
+        [
+          "OJ_L_202401689_EN_TXT.pdf",
+          67
+        ],
+        [
+          "OJ_L_202401689_EN_TXT.pdf",
+          24
+        ]
+      ]
+    },
+    {
+      "reference": "AI Act Art. 50",
+      "question": "What transparency obligations apply to AI systems that interact with people or generate deep fakes?",
+      "vector": true,
+      "vector_pages": [
+        [
+          "OJ_L_202401689_EN_TXT.pdf",
+          82
+        ],
+        [
+          "OJ_L_202401689_EN_TXT.pdf",
+          34
+        ],
+        [
+          "OJ_L_202401689_EN_TXT.pdf",
+          35
+        ]
+      ],
+      "reranked": true,
+      "reranked_pages": [
+        [
+          "OJ_L_202401689_EN_TXT.pdf",
+          82
+        ],
+        [
+          "OJ_L_202401689_EN_TXT.pdf",
+          34
+        ],
+        [
+          "OJ_L_202401689_EN_TXT.pdf",
+          34
+        ]
+      ]
+    },
+    {
+      "reference": "AI Act Art. 53",
+      "question": "What must providers of general-purpose AI models do?",
+      "vector": true,
+      "vector_pages": [
+        [
+          "OJ_L_202401689_EN_TXT.pdf",
+          26
+        ],
+        [
+          "OJ_L_202401689_EN_TXT.pdf",
+          84
+        ],
+        [
+          "OJ_L_202401689_EN_TXT.pdf",
+          27
+        ]
+      ],
+      "reranked": true,
+      "reranked_pages": [
+        [
+          "OJ_L_202401689_EN_TXT.pdf",
+          84
+        ],
+        [
+          "OJ_L_202401689_EN_TXT.pdf",
+          27
+        ],
+        [
+          "OJ_L_202401689_EN_TXT.pdf",
+          85
+        ]
+      ]
+    },
+    {
+      "reference": "AI Act Art. 99",
+      "question": "What fines apply for non-compliance with the prohibited AI practices?",
+      "vector": false,
+      "vector_pages": [
+        [
+          "OJ_L_202401689_EN_TXT.pdf",
+          117
+        ],
+        [
+          "OJ_L_202401689_EN_TXT.pdf",
+          108
+        ],
+        [
+          "OJ_L_202401689_EN_TXT.pdf",
+          51
+        ]
+      ],
+      "reranked": false,
+      "reranked_pages": [
+        [
+          "OJ_L_202401689_EN_TXT.pdf",
+          117
+        ],
+        [
+          "OJ_L_202401689_EN_TXT.pdf",
+          107
+        ],
+        [
+          "OJ_L_202401689_EN_TXT.pdf",
+          51
+        ]
+      ]
+    },
+    {
+      "reference": "BDSG Section 4",
+      "question": "Under what conditions may publicly accessible areas be monitored with video surveillance?",
+      "vector": true,
+      "vector_pages": [
+        [
+          "OJ_L_202401689_EN_TXT.pdf",
+          52
+        ],
+        [
+          "OJ_L_202401689_EN_TXT.pdf",
+          5
+        ],
+        [
+          "englisch_bdsg.pdf",
+          3
+        ]
+      ],
+      "reranked": true,
+      "reranked_pages": [
+        [
+          "englisch_bdsg.pdf",
+          3
+        ],
+        [
+          "CELEX_32016R0679_EN_TXT.pdf",
+          18
+        ],
+        [
+          "OJ_L_202401689_EN_TXT.pdf",
+          53
+        ]
+      ]
+    },
+    {
+      "reference": "BDSG Section 26",
+      "question": "When may personal data of employees be processed for employment purposes?",
+      "vector": true,
+      "vector_pages": [
+        [
+          "englisch_bdsg.pdf",
+          15
+        ],
+        [
+          "CELEX_32016R0679_EN_TXT.pdf",
+          9
+        ],
+        [
+          "englisch_bdsg.pdf",
+          28
+        ]
+      ],
+      "reranked": true,
+      "reranked_pages": [
+        [
+          "englisch_bdsg.pdf",
+          15
+        ],
+        [
+          "CELEX_32016R0679_EN_TXT.pdf",
+          29
+        ],
+        [
+          "CELEX_32016R0679_EN_TXT.pdf",
+          11
+        ]
+      ]
+    },
+    {
+      "reference": "BDSG Section 38",
+      "question": "When must private bodies designate a data protection officer?",
+      "vector": true,
+      "vector_pages": [
+        [
+          "CELEX_32016R0679_EN_TXT.pdf",
+          55
+        ],
+        [
+          "englisch_bdsg.pdf",
+          3
+        ],
+        [
+          "englisch_bdsg.pdf",
+          21
+        ]
+      ],
+      "reranked": true,
+      "reranked_pages": [
+        [
+          "englisch_bdsg.pdf",
+          21
+        ],
+        [
+          "englisch_bdsg.pdf",
+          22
+        ],
+        [
+          "englisch_bdsg.pdf",
+          3
+        ]
+      ]
+    },
+    {
+      "reference": "DSGVO Art. 57",
+      "question": "Welche Aufgaben hat die Aufsichtsbehörde?",
+      "vector": false,
+      "vector_pages": [
+        [
+          "OJ_L_202401689_DE_TXT.pdf",
+          6
+        ],
+        [
+          "BDSG.pdf",
+          19
+        ],
+        [
+          "CELEX_32016R0679_DE_TXT.pdf",
+          25
+        ]
+      ],
+      "reranked": false,
+      "reranked_pages": [
+        [
+          "CELEX_32016R0679_DE_TXT.pdf",
+          25
+        ],
+        [
+          "BDSG.pdf",
+          26
+        ],
+        [
+          "BDSG.pdf",
+          15
+        ]
+      ]
+    },
+    {
+      "reference": "KI-VO Art. 26",
+      "question": "Welche Pflichten haben Betreiber von Hochrisiko-KI-Systemen?",
+      "vector": false,
+      "vector_pages": [
+        [
+          "OJ_L_202401689_DE_TXT.pdf",
+          61
+        ],
+        [
+          "OJ_L_202401689_DE_TXT.pdf",
+          127
+        ],
+        [
+          "OJ_L_202401689_DE_TXT.pdf",
+          53
+        ]
+      ],
+      "reranked": true,
+      "reranked_pages": [
+        [
+          "OJ_L_202401689_DE_TXT.pdf",
+          62
+        ],
+        [
+          "OJ_L_202401689_DE_TXT.pdf",
+          67
+        ],
+        [
+          "OJ_L_202401689_DE_TXT.pdf",
+          24
+        ]
+      ]
+    }
+  ]
+}
