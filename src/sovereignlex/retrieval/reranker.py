@@ -33,7 +33,7 @@ class CrossEncoderReranker:
                 "sentence-transformers is required for cross-encoder reranking."
             ) from exc
 
-        self._model: Any = CrossEncoder(model_name)
+        self._model: Any = CrossEncoder(model_name, max_length=512)
         self._model_name = model_name
 
     @property

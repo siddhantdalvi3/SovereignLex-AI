@@ -43,7 +43,7 @@ class Settings(BaseSettings):
     retrieval_lexical_top_k: int = 5
     retrieval_rerank_top_k: int = 3
     retrieval_enforce_source_balance: bool = True
-    cross_encoder_model_name: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    cross_encoder_model_name: str = "BAAI/bge-reranker-v2-m3"
     retrieval_enable_llm_judge: bool = False
     retrieval_llm_judge_top_k: int = 3
     retrieval_llm_judge_model: str = ""
