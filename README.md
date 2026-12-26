@@ -55,7 +55,7 @@ Page 17 is GDPR recital 85 and page 52 is Article 33. A 7B model's German is sti
 | `ms-marco-MiniLM-L-6-v2` reranker (English) | 17/20 | 14/20 | 14/20 |
 | `bge-reranker-v2-m3` reranker (multilingual) | 17/20 | 17/20 | **18/20** |
 
-The English reranker often prefers recitals, the explanatory preamble, over the article itself, and cannot read German questions. The multilingual one keeps vector search's hits and fixes one German question, and the judge adds one more. Two questions fail in every setup: AI Act Article 99 on fines, and a German question on the tasks of the supervisory authority that doesn't name the GDPR. Twenty questions are a small sample, so treat one question as a 5-point swing.
+The English reranker often prefers recitals, the explanatory preamble, over the article itself, and cannot read German questions. The multilingual one also answers 17, but not the same 17: it wins a German question on high-risk AI systems and loses one on the right to erasure, which the judge wins back. Two questions fail in every setup: AI Act Article 99 on fines, and a German question on the tasks of the supervisory authority that doesn't name the GDPR. Twenty questions are a small sample, so treat one question as a 5-point swing.
 
 Run it yourself after ingesting the PDFs (results are written to `eval/`):
 
